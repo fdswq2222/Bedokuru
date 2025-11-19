@@ -1,0 +1,116 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>BerdanKuru CryptoTech | CEO Web Sitesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Roboto:wght@400;700&display=swap" rel="stylesheet">
+<style>
+  body {margin:0;font-family:'Roboto',sans-serif;background:#0a0a0a;color:#fff;}
+  nav {position:fixed;top:0;width:100%;display:flex;justify-content:center;gap:30px;background:rgba(0,0,0,0.7);padding:15px 0;z-index:1000;}
+  nav a {color:#fff;text-decoration:none;font-weight:bold;transition:0.3s;}
+  nav a:hover {color:#00ffe0;}
+  header {height:100vh;display:flex;flex-direction:column;justify-content:center;align-items:center;text-align:center;background:url('https://images.unsplash.com/photo-1612832021101-4b37b93a3b6b') no-repeat center/cover;position:relative;overflow:hidden;}
+  header h1 {font-size:4rem;background:rgba(0,0,0,0.6);padding:20px;border-radius:15px;}
+  header p {font-size:1.5rem;margin-top:20px;}
+  .floating-crypto {position:absolute;width:60px;height:60px;animation:float 6s ease-in-out infinite;}
+  @keyframes float {0%,100%{transform:translateY(0)}50%{transform:translateY(-20px)}}
+  section {padding:80px 20px;text-align:center;}
+  .services {display:flex;justify-content:center;gap:40px;flex-wrap:wrap;}
+  .card {background:rgba(255,255,255,0.05);padding:20px;border-radius:15px;width:250px;transition:transform 0.3s;}
+  .card:hover {transform:translateY(-10px);}
+  .stats {display:flex;justify-content:center;gap:50px;flex-wrap:wrap;margin-top:40px;}
+  .stat {background:rgba(255,255,255,0.05);padding:30px;border-radius:15px;width:200px;font-size:1.2rem;}
+  footer {padding:40px 20px;background:#111;text-align:center;color:#777;}
+  .crypto-chart {width:100%;max-width:800px;margin:0 auto;height:400px;}
+</style>
+</head>
+<body>
+
+<nav>
+  <a href="#home">Ana Sayfa</a>
+  <a href="#services">Hizmetler</a>
+  <a href="#about">Hakkımızda</a>
+  <a href="#dashboard">Dashboard</a>
+  <a href="#contact">İletişim</a>
+</nav>
+
+<header id="home">
+  <h1>BerdanKuru CryptoTech</h1>
+  <p>Blockchain ve Kripto Dünyasının Geleceği</p>
+  <img src="https://upload.wikimedia.org/wikipedia/commons/4/46/Bitcoin.svg" class="floating-crypto" style="top:10%; left:15%;">
+  <img src="Eth-diamond-rainbow.png" class="floating-crypto" style="top:30%; left:75%;">
+  <img src="Solana_logo.png" class="floating-crypto" style="top:80%; left:50%;">
+</header>
+
+<section id="services">
+  <h2>Hizmetlerimiz</h2>
+  <div class="services">
+    <div class="card">
+      <h3>Blockchain Altyapısı</h3>
+      <p>1 milyar dolarlık server ile kurumsal blockchain çözümleri.</p>
+    </div>
+    <div class="card">
+      <h3>Kripto Analiz</h3>
+      <p>AI destekli yatırım stratejileri ve piyasa analizleri.</p>
+    </div>
+    <div class="card">
+      <h3>NFT Platformu</h3>
+      <p>Dijital varlıklar ve koleksiyonlar için güvenli bir platform.</p>
+    </div>
+  </div>
+  <div class="stats">
+    <div class="stat">1B $ Server</div>
+    <div class="stat">50+ Yatırımcı</div>
+    <div class="stat">200K Kullanıcı</div>
+  </div>
+</section>
+
+<section id="about">
+  <h2>Hakkımızda</h2>
+  <p>2022 yılında kurulan BerdanKuru CryptoTech, merkeziyetsiz finansı erişilebilir ve güvenli hale getirmek için çalışıyor. CEO Berdan Kuru liderliğinde, dünyanın dört bir yanındaki yatırımcılarla 1 milyar dolarlık server altyapısı üzerinde çalışıyoruz.</p>
+</section>
+
+<section id="dashboard">
+  <h2>Kripto Dashboard</h2>
+  <canvas id="cryptoChart" class="crypto-chart"></canvas>
+</section>
+
+<section id="contact">
+  <h2>İletişim</h2>
+  <p>Email: contact@berdankurucryptotech.com</p>
+  <p>Telefon: +90 555 555 55 55</p>
+  <p>LinkedIn | Discord | Twitter</p>
+</section>
+
+<footer>
+  &copy; 2025 BerdanKuru CryptoTech. Tüm hakları saklıdır.
+</footer>
+
+<script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+<script>
+const ctx = document.getElementById('cryptoChart').getContext('2d');
+const cryptoChart = new Chart(ctx, {
+    type: 'line',
+    data: {
+        labels: ['BTC','ETH','USDT','BNB','ADA'],
+        datasets: [{
+            label: 'Kripto Fiyatları (USD)',
+            data: [56000, 4000, 1, 500, 2],
+            backgroundColor: 'rgba(0,255,224,0.2)',
+            borderColor: '#00ffe0',
+            borderWidth: 2,
+            tension: 0.4,
+            fill: true
+        }]
+    },
+    options: {
+        scales: {
+            y: { beginAtZero: false }
+        }
+    }
+});
+</script>
+
+</body>
+</html>
